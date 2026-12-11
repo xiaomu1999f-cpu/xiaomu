@@ -194,7 +194,7 @@
   /* ===== 卡牌遭遇战 ===== */
   .hand{display:flex; gap:8px; padding:10px 12px 12px; flex-wrap:wrap;}
   .pcard{
-    flex:1 1 138px; min-width:128px; border:2px solid var(--ink); background:var(--paper);
+    flex:1 1 116px; min-width:104px; border:2px solid var(--ink); background:var(--paper);
     box-shadow:4px 4px 0 var(--ink); padding:8px 9px; cursor:pointer; text-align:left;
     font-family:inherit; color:var(--ink); transition:transform .06s, box-shadow .06s;
   }
@@ -203,9 +203,10 @@
   .pcard .ct{font-family:"JetBrains Mono",monospace; font-size:9px; letter-spacing:.22em; color:var(--ink-3);}
   .pcard .cn{font-size:13px; font-weight:700; letter-spacing:.1em; margin:1px 0 4px;}
   .pcard .cs{font-size:10.5px; color:var(--ink-3); line-height:1.5;}
-  .pclar{display:flex; gap:3px; margin:3px 0 5px;}
-  .pclar i{width:9px; height:9px; border:1.5px solid var(--ink); display:block;}
-  .pclar i.on{background:var(--ink);}
+  .pclar{display:flex; gap:3px; margin:3px 0 5px; align-items:center; flex-wrap:nowrap; overflow:hidden;}
+  .pclar i{width:8px; height:8px; border:1px dashed #b9b6ad; background:transparent; display:block; box-sizing:border-box;}
+  .pclar i.on{background:var(--ink); border:1px solid var(--ink);}
+  .pclar i.half{background:linear-gradient(90deg,var(--ink) 50%, transparent 50%); border:1px solid var(--ink);}
   .pcard.reload{background:var(--paper-2);}
   .pcard.item{background:var(--paper); border-style:dashed;}
   .pcard.pass{background:repeating-linear-gradient(45deg,var(--paper-2) 0 6px,var(--paper) 6px 12px); border-style:dotted; flex:0 1 150px; max-width:180px;}
@@ -252,7 +253,7 @@
 
 <header>
   <div class="brand">
-    <h1>异世界枪火专利局<small>GUNSMITH &amp; PATENT BUREAU · v8.5 · 96 章 · 132 天 · 门篇</small></h1>
+    <h1>异世界枪火专利局<small>GUNSMITH &amp; PATENT BUREAU · v9.3 · 96 章 · 132 天 · 卡面校订篇</small></h1>
     <div style="display:flex;gap:6px;align-items:center">
       <button class="mutebtn" id="dexbtn" title="结局档案">结局</button>
       <button class="mutebtn" id="mutebtn" title="音效开关">♪ 开</button>
@@ -1444,7 +1445,7 @@ const TECHS = [
   },
   {
     id:'doublebarrel', name:'双管猎枪', en:'DOUBLE BARREL', tier:3, req:['flintlock'],
-    dmg:43.1, acc:74, reload:2, mag:2, fee:210, royalty:27,
+    dmg:37.9, acc:74, reload:2, mag:2, fee:210, royalty:27,
     cost:{iron:7, wood:5, coal:3, saltpeter:3, sulfur:2, lead:3, flint:2},
     desc:'两根膛管并排焊在一起，一个燧发机轮流点两侧的药池。开一枪没打死，还有第二枪兜底——对没什么准头的人尤其友好。',
     note:'工序：双管并焊 → 分流药池 → 折开铰链'
@@ -1458,7 +1459,7 @@ const TECHS = [
   },
   {
     id:'rifled', name:'线膛燧发枪', en:'RIFLED MUSKET', tier:4, req:['flintlock'],
-    dmg:49, acc:86, reload:2, mag:1, fee:240, royalty:32,
+    dmg:43.1, acc:86, reload:2, mag:1, fee:240, royalty:32,
     cost:{iron:10, wood:5, coal:4, saltpeter:4, sulfur:2, lead:3, flint:3},
     desc:'膛内切出螺旋膛线，弹丸被迫旋转。装填慢得让人心焦，但三百步外仍能钉住一枚铜币。',
     note:'工序：拉线刀切削 → 弹丸紧配 → 试射校正'
@@ -1493,7 +1494,7 @@ const TECHS = [
   },
   {
     id:'repeater', name:'杠杆连发枪', en:'LEVER REPEATER', tier:6, req:['breech'],
-    dmg:41.2, acc:86, reload:2, mag:8, fee:470, royalty:58,
+    dmg:36.3, acc:86, reload:2, mag:8, fee:470, royalty:58,
     cost:{iron:11, wood:6, coal:5, saltpeter:6, lead:5, brass:7, mercury:3},
     desc:'枪管下面挂一根装八发弹的管子，扳机护圈做成杠杆，往下一压上膛、往上一合击发。一个人，八发，不用停手。',
     note:'工序：弹管校直 → 杠杆连杆 → 送弹导轨'
@@ -3581,7 +3582,7 @@ function buyMember(){
   `, true);
   render();
 }
-const DAGGER_DMG = 26;
+const DAGGER_DMG = 23.4;
 
 function buyBox(){
   const b = S.shop.box;
@@ -3660,7 +3661,7 @@ function buyBox(){
       <div class="mbody">
         <p>干草底下是一副旧鞘。抽出来，刃口在油布上划了一道白痕，没有声音。</p>
         <p class="q">“防身匕首。”艾琳接过去翻看，“这么短，只能贴身用。不过贴身的时候，比枪管用。”</p>
-        <p><b>卡牌战的手牌里永久多出一张「匕首」：造成 ${DAGGER_DMG} 点伤害，用过之后还在手上。</b></p>
+        <p><b>卡牌战的手牌里永久多出一张「匕首」：造成 ${dn(DAGGER_DMG)} 点伤害，用过之后还在手上。</b></p>
         <div style="display:flex;gap:10px;justify-content:center;margin-top:12px">
           <button class="btn solid" onclick="closeOverlay();render()">插进腰带</button>
         </div>
@@ -5227,6 +5228,7 @@ function startCaseBattle(cid){
   R.hand.push({kind:'flee'});
   R.hand.push({kind:'pass'});
   openRaid();
+  raidAmmoOpeningLog();
   raidLog(`—— ${c.title} · ${c.name} ——`, 'foe');
   raidLog(`“${c.line}”`, 'foe');
   if(traitLine(R.r)) raidLog(`看清楚了：${traitLine(R.r)}。`, 'foe');
@@ -5342,6 +5344,11 @@ function caseBattleLose(){
 }
 
 function startCombat(cid){
+  // 旧单挑系统已废弃：所有战斗统一走卡牌·膛内+弹袋模型
+  return startCaseBattle(cid);
+}
+
+function startCombatLegacy(cid){
   const c = S.cases.find(x=>x.uid===cid);
   if(!c) return;
   if(!S.gun){ toast('手里没有枪，别去送命'); return; }
@@ -11372,6 +11379,7 @@ function startBossRaid(key){
   if(S.flags.infPistol) R.hand.push({kind:'infgun'});
   R.hand.push({kind:'pass'});
   openRaid();
+  raidAmmoOpeningLog();
   raidLog(`—— ${BOSS_ARENAS[key]||'赏金榜'} ——`, 'foe');
   R.foes.forEach(f=> raidLog(`<b>${f.r.name}</b>：“${f.r.line}”`, 'foe'));
   raidLog(`看清楚了：${R.foes.map(f=>f.r.name + (traitLine(f.r)?'（'+traitLine(f.r)+'）':'')).join('、')}。${R.foes.length} 对 1，点一下谁，就先打谁。`, 'foe');
@@ -13435,6 +13443,16 @@ function traitLine(r){
   return t.join(' · ');
 }
 
+/* 开场把「弹袋里拿出几发压进膛」这件事说清楚，避免看起来像开火在扣弹袋 */
+function raidAmmoOpeningLog(){
+  if(!R || !R.guns || !R.guns.length) return;
+  const bits = R.guns.map(g=>{
+    const t = techById(g.techId);
+    return `${t.name}膛里压了 ${g.ammo} 发、弹袋 ${g.res} 发`;
+  });
+  raidLog(`（弹仓 v9.3）开打前先把弹压进膛：${bits.join('；')}。开火只从这里扣，弹袋只在换弹时动。`, 'foe');
+}
+
 function openRaid(){
   const r = R.r;
   const names = R.guns.map(g=>`${techById(g.techId).name}${qname(g.quality)}品`).join(' / ');
@@ -13487,35 +13505,44 @@ function raidCardHTML(c, i){
   if(c.kind === 'gun'){
     const g = R.guns[c.gid];
     const t = techById(g.techId);
-    const many = g.mag > 12;
-    const pips = many ? '' : Array.from({length:g.mag}, (_, k)=>
-      `<i class="${k < g.ammo ? 'on' : ''}"></i>`).join('');
+    // 弹容 ≤12 一格一发；弹容更大时一格 5 发，半格表示余数
+    const step = g.mag > 12 ? 5 : 1;
+    const slots = Math.ceil(g.mag / step);
+    const pips = Array.from({length:slots}, (_, k)=>{
+      const need = (k+1)*step, prev = k*step;
+      const full = g.ammo >= need;
+      const part = !full && g.ammo > prev;
+      return `<i class="${full ? 'on' : (part ? 'half' : '')}"></i>`;
+    }).join('');
     const burst = t.burst || 1;
     const res = g.res || 0;
     const dead = g.ammo <= 0 || R.lock || R.over;
     return `<button class="pcard ${dead?'dead':''}" ${dead?'disabled':''} onclick="raidFire(${c.gid})">
       <div class="ct">FIREARM · ${c.gid===0?'主手':'副手'}</div>
       <div class="cn">${t.name}</div>
-      <div class="pclar">${pips}<b class="mono" style="font-size:10px;margin-left:4px;color:var(--ink-3)">${g.ammo}/${g.mag}</b></div>
-      <div class="cs">伤害 ${dn(t.dmg*qmult(g.quality))}${burst>1?' × '+burst+' 发':''} · ${burst>1?'单发':''}命中 ${(t.id==='flamer')?100:clamp(t.acc,30,96)}%<br>备弹 <b>${res}</b> 发${
-        dead ? (res>0 ? '<br><b>空膛，等换弹。</b>' : '<br><b>弹袋空了，这支枪废了。</b>')
-             : (burst>1 ? `<br>一次连开 ${burst} 发` : (g.mag > 1 ? '<br>打空才离手' : '<br>单发，开火后离手'))}</div>
+      <div class="pclar">${pips}</div>
+      <div class="cs">膛内 <b>${g.ammo}/${g.mag}</b> · 弹袋 <b>${res}</b> 发 · 共 <b>${g.ammo + res}</b> 发<br>伤害 ${dn(t.dmg*qmult(g.quality))}${burst>1?' × '+burst+' 发':''} · ${burst>1?'单发':''}命中 ${(t.id==='flamer')?100:clamp(t.acc,30,96)}%${
+        g.ammo <= 0 ? (res>0 ? '<br><b>膛内空了，等换弹。</b>' : '<br><b>弹袋空了，这支枪废了。</b>')
+             : (burst>1 ? `<br>一次连开 ${Math.min(burst, g.ammo)} 发${g.ammo < burst ? '（膛里只剩这些）' : ''}` : (g.mag > 1 ? '<br>打空才离手' : '<br>单发，开火后离手'))}</div>
     </button>`;
   }
   if(c.kind === 'reload'){
     const g = R.guns[c.gid];
     const t = techById(g.techId);
     const res = g.res || 0;
-    const empty = g.ammo <= 0;
+    const gap = g.mag - g.ammo;
+    const full = gap <= 0;
     const noRes = res <= 0;
-    const take = Math.min(g.mag, res);
-    const rdead = noRes || R.lock || R.over;
+    const take = Math.min(gap, res);
+    const rdead = full || noRes || R.lock || R.over;
+    const note = full
+      ? '<b>膛是满的，不用换。</b><br>打完再压。'
+      : (noRes ? '<b>弹袋空了 —— 换不了弹。</b><br>这支枪暂时用不了。'
+               : `压入 ${take} 发（弹袋还剩 <b>${res - take}</b> 发）。<br>枪里还有 ${g.ammo} 发，只补缺的 ${take} 发。`);
     return `<button class="pcard reload ${rdead?'dead':''}" ${rdead?'disabled':''} onclick="raidReload(${c.gid})">
       <div class="ct">RELOAD · ${c.gid===0?'主手':'副手'}</div>
       <div class="cn">换弹 · ${t.name}</div>
-      <div class="cs">${noRes
-        ? '<b>弹袋空了 —— 换不了弹。</b><br>这支枪暂时用不了。'
-        : `压入 ${take} 发（弹袋还剩 <b>${res}</b> 发）。`}${noRes?'':(empty?'<br><b>枪现在是空的。</b>':'<br>枪里还有弹，补弹会浪费。')}</div>
+      <div class="cs">${note}</div>
     </button>`;
   }
   if(c.kind === 'talk'){
@@ -13539,7 +13566,7 @@ function raidCardHTML(c, i){
     return `<button class="pcard knife ${dead?'dead':''}" ${dead?'disabled':''} onclick="raidDagger()">
       <div class="ct">BLADE · 永不消耗</div>
       <div class="cn">匕首</div>
-      <div class="cs">贴身捅一刀，${DAGGER_DMG} 点伤害（命中 88%）。<br><b>用完还在手上，一回合一次。</b>${R.crippled?'<br>对残疾目标 +10%':''}</div>
+      <div class="cs">贴身捅一刀，${dn(DAGGER_DMG)} 点伤害（命中 88%）。<br><b>用完还在手上，一回合一次。</b>${R.crippled?'<br>对残疾目标 +10%':''}</div>
     </button>`;
   }
   if(c.kind === 'pass'){
@@ -13567,8 +13594,10 @@ function raidCardHTML(c, i){
     </button>`;
   }
   const it = ITEMS[c.item];
+  if(!it) return '';
   const n = S.items[c.item] || 0;
-  return `<button class="pcard item" onclick="raidUseItem('${c.item}')">
+  const idead = n <= 0 || R.lock || R.over;
+  return `<button class="pcard item ${idead?'dead':''}" ${idead?'disabled':''} onclick="raidUseItem('${c.item}')">
     <div class="ct">ITEM · 一次性</div>
     <div class="cn">${it.name}</div>
     <div class="cs">${it.battle}<br><b>手上还有 ${n} 张</b></div>
@@ -13701,6 +13730,7 @@ function startDrugRaid(){
   if(S.flags.infPistol) R.hand.push({kind:'infgun'});
   R.hand.push({kind:'pass'});
   openRaid();
+  raidAmmoOpeningLog();
   raidLog(`—— 三号货仓 · 门在身后被闩上了 ——`, 'foe');
   R.foes.forEach(f=> raidLog(`<b>${f.r.name}</b>：“${f.r.line}”`, 'foe'));
   raidLog(`看清楚了：${R.foes.map(f=>f.r.name + (traitLine(f.r)?'（'+traitLine(f.r)+'）':'')).join('、')}。一共三个人，点一下谁，就先打谁。`, 'foe');
@@ -13777,6 +13807,24 @@ function drugLose(){
   }, 620);
 }
 
+/* ===== 弹仓内核：膛内 / 弹袋 两格分离，所有战斗共用 =====
+   开火只动膛内（g.ammo），换弹只按缺口从弹袋取（g.res）。 */
+function chamberShoot(g, n){
+  if(!g) return 0;
+  const shots = Math.max(0, Math.min(n|0, g.ammo|0));
+  g.ammo -= shots;
+  return shots;
+}
+function chamberLoad(g){
+  if(!g){ return 0; }
+  const gap = Math.max(0, (g.mag|0) - (g.ammo|0));
+  const take = Math.min(gap, Math.max(0, g.res|0));
+  if(take <= 0) return 0;
+  g.res -= take;
+  g.ammo += take;
+  return take;
+}
+
 function raidFire(gid){
   if(!R || R.over || R.lock) return;
   if(R.foes[R.tgt] && R.foes[R.tgt].hp <= 0){
@@ -13785,17 +13833,25 @@ function raidFire(gid){
     R.tgt = alive[0];
   }
   const g = R.guns[gid];
-  if(!g || g.ammo <= 0) return;
+  if(!g) return;
+  if(g.ammo <= 0){
+    // 膛是空的：只提示，不动弹袋、不算一手
+    const t0 = techById(g.techId);
+    toast(`${t0.name}膛是空的，先用它的换弹卡`);
+    return;
+  }
   const t = techById(g.techId);
   R.lock = true;
   const burst = t.burst || 1;
-  const shots = Math.min(burst, g.ammo);
-  g.ammo -= shots;
   sfx(burst >= 3 ? 'gatling' : 'shot');
 
   const acc = (t.id === 'flamer') ? 100 : clamp(t.acc, 30, 96);
-  let hits = 0, sum = 0, crippledNow = false, ateCripple = false, instaKill = false;
-  for(let i=0;i<shots;i++){
+  const resBefore = g.res || 0;      // 弹仓自检：开火只许动膛内
+  let hits = 0, sum = 0, fired = 0, crippledNow = false, ateCripple = false, instaKill = false;
+  for(let i=0;i<burst;i++){
+    if(g.ammo <= 0) break;          // 弹打光了就停手
+    if(chamberShoot(g,1) !== 1) break;   // 每一发都先扣膛内，不管中不中
+    fired++;
     if(Math.random()*100 >= acc) continue;
     let dmg = t.dmg * qmult(g.quality) * rnd(0.88, 1.12);
     if(R.crippled){ dmg *= 1.10; R.crippled = false; ateCripple = true; }
@@ -13810,6 +13866,11 @@ function raidFire(gid){
     if(t.id === 'howitzer' && Math.random() < 0.25){
       R.hp = 0; instaKill = true; break;
     }
+  }
+
+  if((g.res||0) !== resBefore){        // 万一哪天有人改坏了，这里强制回滚
+    g.res = resBefore;
+    raidLog('（弹仓自检：开火不该动弹袋，已回滚）', 'me');
   }
 
   // 艾琳补枪：她开过枪的下一回合一定不开，要隔一回合才轮到她
@@ -13858,16 +13919,16 @@ function raidFire(gid){
   }
 
   if(!hits){
-    raidLog(shots > 1
-      ? `${t.name}转了一圈，${shots} 发子弹全都泼在了墙上。`
-      : `${t.name}响了，弹丸擦着对方的肩头飞过去。`, 'me');
+    raidLog(fired > 1
+      ? `${t.name}转了一圈，${fired} 发子弹全都泼在了墙上 —— 一发没中，弹照样耗掉了。`
+      : `${t.name}响了，弹丸擦着对方的肩头飞过去 —— 没中，但这一发已经打出去了。`, 'me');
   }else if(t.id === 'rocket'){
     sfx('boom');
     raidLog(`你扛起火箭筒扣下扳机 —— 弹体拖着白烟撞上去，${sum} 点伤害。${ateCripple?'<b>（残疾消耗：+10%）</b>':''}`, 'me big');
     if(crippledNow) raidLog('破片切断了他一条腿。他跪了下去，动作慢了一拍。<b>（残疾：下次受到伤害 +10%）</b>', 'me');
-  }else if(shots > 1){
+  }else if(fired > 1){
     sfx('impact');
-    raidLog(`你把摇柄摇到底 —— ${shots} 发里咬上 ${hits} 发，共 ${sum} 点伤害。${ateCripple?'<b>（残疾消耗：+10%）</b>':''}`, 'me big');
+    raidLog(`你把摇柄摇到底 —— ${fired} 发里咬上 ${hits} 发，共 ${sum} 点伤害。${ateCripple?'<b>（残疾消耗：+10%）</b>':''}`, 'me big');
   }else{
     sfx('impact');
     raidLog(`你端起${t.name}扣下扳机 —— 命中，${sum} 点伤害。${ateCripple?'<b>（残疾消耗：+10%）</b>':''}`, 'me big');
@@ -13947,9 +14008,13 @@ function raidReload(gid){
     return;
   }
   R.lock = true;
-  const take = Math.min(g.mag, g.res);
-  g.res -= take;
-  g.ammo = take;
+  const take = chamberLoad(g);   // 只补缺口，不多吞
+  if(take <= 0){
+    toast(`${t.name}的膛是满的`);
+    raidLog(`${t.name}膛里是满的，不用换。`, 'me');
+    R.lock = false;
+    return;
+  }
   syncBattleAmmo();
   sfx('reload');
   if(!R.hand.some(c=> c.kind === 'gun' && c.gid === gid)){
